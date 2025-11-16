@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "order_id": {"type": "string"},
+    "signal_id": {"type": "string"},
+    "symbol": {"type": "string"},
+    "side": {"type": "string"},
+    "size": {"type": "number"},
+    "type": {"type": "string"},
+    "timestamp": {"type": "string", "format": "date-time"}
+  },
+  "required": ["order_id", "signal_id", "symbol", "side", "size", "timestamp"]
+}
+

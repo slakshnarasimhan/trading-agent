@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "symbol": {"type": "string"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "open": {"type": "number"},
+    "high": {"type": "number"},
+    "low": {"type": "number"},
+    "close": {"type": "number"},
+    "volume": {"type": "number"},
+    "source": {"type": "string"}
+  },
+  "required": ["symbol", "timestamp", "open", "high", "low", "close", "volume"]
+}
+

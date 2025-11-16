@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Run linting
+      run: |
+        pip install flake8 black
+        flake8 services/ scripts/ --max-line-length=120 --exclude=__pycache__,venv || true
+        black --check services/ scripts/ || true
+    
+    - name: Run unit tests
+      run: |
+        pytest services/ -v --tb=short --ignore=services/*/tests/test_integration.py
+    
+    - name: Test coverage
+      run: |
+        pip install pytest-cov
+        pytest services/ --cov=services --cov-report=xml --cov-report=term --ignore=services/*/tests/test_integration.py || true
+    
+    - name: Upload coverage
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+        fail_ci_if_error: false
+
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+    
+    - name: Build Docker images
+      run: |
+        docker-compose build --parallel
+    
+    - name: Verify images
+      run: |
+        docker images
+

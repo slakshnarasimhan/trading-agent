@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "fill_id": {"type": "string"},
+    "order_id": {"type": "string"},
+    "symbol": {"type": "string"},
+    "side": {"type": "string"},
+    "filled_size": {"type": "number"},
+    "filled_price": {"type": "number"},
+    "timestamp": {"type": "string", "format": "date-time"}
+  },
+  "required": ["fill_id", "order_id", "symbol", "filled_size", "filled_price", "timestamp"]
+}
+

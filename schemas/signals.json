@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "signal_id": {"type": "string"},
+    "symbol": {"type": "string"},
+    "side": {"type": "string", "enum": ["BUY", "SELL"]},
+    "size_hint": {"type": "number"},
+    "price_hint": {"type": ["object", "null"]},
+    "confidence": {"type": "number"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "features": {"type": "object"}
+  },
+  "required": ["signal_id", "symbol", "side", "size_hint", "confidence", "timestamp"]
+}
+
